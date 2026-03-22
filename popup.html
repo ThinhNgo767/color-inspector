@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h2>🎨 Color Picker Pro</h2>
+        <button id="pickColorBtn" class="pick-btn">
+          <span class="icon">🔍</span> Lấy màu từ trang
+        </button>
+      </div>
+
+      <div class="section">
+        <h3>Chuyển đổi màu</h3>
+        <input
+          type="text"
+          id="colorInput"
+          placeholder="Nhập HEX, RGB, RGBA, HSL..."
+          class="color-input"
+        />
+        <div class="preview-area">
+          <!-- BUG FIX: Thêm previewText để colorText picker có tác dụng -->
+          <div id="preview" class="preview">
+            <span id="previewText" class="preview-sample-text">Aa</span>
+          </div>
+          <div class="preview-info">
+            <div id="result" class="result"></div>
+            <div class="button-group">
+              <button id="copyBtn" class="btn-small">📋 Copy</button>
+              <button id="clearBtn" class="btn-small">🗑️ Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section" id="chroma">
+        <h3>Chroma Hue</h3>
+        <div id="chromaHue"></div>
+      </div>
+      <div class="section">
+        <h3>Color Picker</h3>
+        <input type="color" id="colorPicker" class="color-picker" />
+      </div>
+
+      <div class="section">
+        <h3>Độ trong suốt</h3>
+        <div class="range-row">
+          <input
+            type="range"
+            id="transparent"
+            min="0"
+            max="1"
+            step="0.01"
+            value="1"
+          />
+          <span id="opacityValue" class="opacity-value">100%</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Màu chữ (xem trước trên preview)</h3>
+        <input
+          type="color"
+          id="colorText"
+          value="#ffffff"
+          class="color-picker"
+        />
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h3>Lịch sử màu</h3>
+          <button
+            id="clearAllHistoryBtn"
+            class="btn-clear-all"
+            title="Xóa tất cả"
+          >
+            🗑️ Xóa tất cả
+          </button>
+        </div>
+        <div id="colorHistory" class="history-container"></div>
+      </div>
+
+      <div class="footer">
+        <div class="shortcut-info">
+          <span>⌨️ Phím tắt:</span>
+          <code>Ctrl+Shift+C</code>
+          <span>·</span>
+          <code>ESC</code>
+          <span>để tắt</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
